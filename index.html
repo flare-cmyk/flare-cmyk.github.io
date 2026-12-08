@@ -7,198 +7,205 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            font-family: 'Georgia', serif;
-            background-color: #f8f4eb;
-            color: #333;
-            line-height: 1.7;
-            perspective: 1500px;
+        :root {
+            --bg: #f8f4eb;
+            --text: #333;
+            --accent: #8b4513;
+            --card-bg: #fff;
+            --divider: #c49a6c;
         }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            perspective: 1500px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
 
         header {
             text-align: center;
-            padding: 60px 20px 40px;
+            padding: 60px 20px 50px;
         }
 
         h1 {
-            font-size: 4rem;
-            letter-spacing: 0.15em;
-            color: #222;
+            font-size: 3.5rem;
+            letter-spacing: 0.3em;
+            font-weight: normal;
+            margin-bottom: 8px;
         }
 
         .subtitle {
-            font-size: 1.4rem;
+            font-size: 1.2rem;
             font-style: italic;
-            color: #666;
-            margin-top: 8px;
+            color: #555;
+            margin-bottom: 16px;
         }
 
         .tagline {
-            max-width: 600px;
-            margin: 20px auto;
+            max-width: 550px;
+            margin: 0 auto;
             font-style: italic;
             color: #666;
-        }
-
-        nav {
-            position: sticky;
-            top: 0;
-            background-color: #f8f4eb;
-            border-bottom: 1px solid #ddd;
-            padding: 15px 0;
-            margin-bottom: 40px;
-            z-index: 100;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        nav a {
-            color: #8b4513;
-            text-decoration: none;
             font-size: 0.95rem;
+            line-height: 1.6;
         }
 
-        nav a:hover { text-decoration: underline; }
+        section {
+            margin-bottom: 70px;
+        }
 
-        section { margin-bottom: 80px; scroll-margin-top: 80px; }
-
-        section h2 {
-            font-size: 1.8rem;
-            color: #222;
+        .section-heading {
+            font-size: 1.4rem;
             margin-bottom: 20px;
-            border-bottom: 2px solid #8b4513;
-            padding-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--divider);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .profile-card {
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        .card {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
         }
 
-        .profile-card p { margin-bottom: 12px; }
+        .card p { margin-bottom: 10px; }
+        .card p:last-child { margin-bottom: 0; }
 
-        .capybara-section {
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-        }
-
+        /* ─── Memories in Motion: Scattered Polaroids ─── */
         .gallery-section {
             position: relative;
-            min-height: 1050px;
+            min-height: 1100px;
             transform-style: preserve-3d;
         }
 
         .gallery-title {
             text-align: center;
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             margin-bottom: 40px;
-            color: #444;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--divider);
         }
 
-        .gallery-container {
-            position: relative;
-            min-height: 950px;
-            transform-style: preserve-3d;
-        }
-
-        .floating-photo {
+        .polaroid {
             position: absolute;
-            width: 170px;
-            background-color: #fff;
-            padding: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            cursor: pointer;
+            width: 160px;
+            background: #fff;
+            padding: 12px 12px 40px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
             transform-style: preserve-3d;
+            cursor: default;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
 
-        .floating-photo img {
+        .polaroid img {
             width: 100%;
-            height: 210px;
+            height: 160px;
             object-fit: cover;
             display: block;
         }
 
-        .floating-photo:hover {
-            z-index: 30;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-        }
-
-        .photo-caption {
-            padding: 6px;
-            font-size: 0.75rem;
+        .polaroid .caption {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
             text-align: center;
+            font-size: 0.7rem;
             color: #555;
-            font-style: italic;
+            padding: 0 8px;
+            line-height: 1.3;
         }
 
-        /* Base Positions */
-        .p1 { top: 0; left: 50%; transform: translateX(-50%); width: 240px; }
-        .p1 img { height: 300px; }
-        .p2 { top: 80px; left: 3%; }
-        .p3 { top: 60px; right: 5%; }
-        .p4 { top: 260px; left: 10%; }
-        .p5 { top: 280px; left: 30%; }
-        .p6 { top: 250px; right: 30%; }
-        .p7 { top: 270px; right: 5%; }
-        .p8 { top: 480px; left: 5%; }
-        .p9 { top: 500px; left: 22%; }
-        .p10 { top: 460px; left: 42%; }
-        .p11 { top: 490px; right: 20%; }
-        .p12 { top: 470px; right: 5%; }
-        .p13 { top: 700px; left: 8%; }
-        .p14 { top: 720px; left: 30%; }
-        .p15 { top: 690px; right: 32%; }
-        .p16 { top: 710px; right: 10%; }
-        .p17 { top: 900px; left: 15%; }
-        .p18 { top: 880px; left: 40%; }
-        .p19 { top: 910px; right: 15%; }
+        .polaroid:hover {
+            z-index: 50;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            transform: translateZ(30px) !important;
+        }
 
+        /* ─── Exact Positions matching your design ─── */
+        .p1  { top: 20px;   left: 30px;    transform: rotate(-4deg); }
+        .p2  { top: 10px;   left: 180px;   transform: rotate(2deg); }
+        .p3  { top: 0;      left: 340px;   transform: rotate(-1deg); width: 200px; height: 200px; padding-bottom: 50px; }
+        .p3 img { height: 200px; }
+        .p4  { top: 40px;   right: 40px;   transform: rotate(5deg); }
+        .p5  { top: 160px;  left: 30px;    transform: rotate(-3deg); }
+        .p6  { top: 150px;  left: 200px;   transform: rotate(4deg); }
+        .p7  { top: 130px;  left: 380px;   transform: rotate(-5deg); }
+        .p8  { top: 140px;  right: 30px;   transform: rotate(3deg); }
+        .p9  { top: 300px;  left: 40px;    transform: rotate(2deg); }
+        .p10 { top: 290px;  left: 210px;   transform: rotate(-4deg); }
+        .p11 { top: 310px;  left: 390px;   transform: rotate(3deg); }
+        .p12 { top: 300px;  right: 50px;   transform: rotate(-2deg); }
+        .p13 { top: 440px;  left: 50px;    transform: rotate(5deg); }
+        .p14 { top: 430px;  left: 220px;   transform: rotate(-3deg); }
+        .p15 { top: 450px;  left: 400px;   transform: rotate(2deg); }
+        .p16 { top: 440px;  right: 40px;   transform: rotate(-5deg); }
+        .p17 { top: 560px;  left: 80px;    transform: rotate(3deg); }
+        .p18 { top: 550px;  left: 280px;   transform: rotate(-2deg); }
+        .p19 { top: 570px;  right: 70px;   transform: rotate(4deg); }
+
+        /* ─── Story Chapters ─── */
         .chapter {
-            margin-bottom: 40px;
-            padding-bottom: 30px;
-            border-bottom: 1px dashed #ccc;
+            padding: 16px 0 24px;
+            border-bottom: 1px dashed #d1c7b8;
         }
+
+        .chapter:last-child { border-bottom: none; }
 
         .chapter h3 {
-            font-size: 1.4rem;
-            color: #222;
-            margin-bottom: 12px;
-            border-left: 4px solid #8b4513;
-            padding-left: 12px;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
         }
 
-        .chapter p { color: #555; }
+        .chapter p {
+            color: #444;
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
 
         footer {
             text-align: center;
-            padding: 40px 20px;
+            padding: 40px 20px 60px;
             color: #888;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             border-top: 1px solid #ddd;
-            margin-top: 60px;
+            margin-top: 40px;
         }
 
+        footer p:last-child { margin-top: 6px; font-style: italic; }
+
+        /* ─── Mobile: no animation, clean stack ─── */
         @media (max-width: 768px) {
-            h1 { font-size: 2.2rem; }
-            .gallery-container { position: static; min-height: auto; }
-            .floating-photo {
-                position: static;
-                width: 75% !important;
-                margin: 15px auto;
+            .gallery-section {
+                min-height: auto;
+                perspective: none;
+            }
+            .polaroid {
+                position: relative !important;
+                display: block;
+                margin: 20px auto;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                transform: none !important;
                 animation: none !important;
             }
+            h1 { font-size: 2.2rem; letter-spacing: 0.15em; }
         }
     </style>
 </head>
@@ -210,138 +217,129 @@
             <p class="tagline">"This is not just a story of places I have been. It is the story of the person I became while walking through them."</p>
         </header>
 
-        <nav>
-            <ul>
-                <li><a href="#profile">Character Profile</a></li>
-                <li><a href="#incredible-me">Incredible Me</a></li>
-                <li><a href="#capybara">Lovely Capybara</a></li>
-                <li><a href="#memories">Memories in Motion</a></li>
-                <li><a href="#autobiography">My Story</a></li>
-            </ul>
-        </nav>
-
-        <section id="profile">
-            <h2>🌟 Character Profile</h2>
-            <div class="profile-card">
+        <!-- ─── Character Profile ─── -->
+        <section>
+            <h2 class="section-heading">✨ Character Profile</h2>
+            <div class="card">
                 <p><strong>Name:</strong> FLARE</p>
                 <p><strong>Title:</strong> The Wanderer at Heart</p>
                 <p><strong>Nature:</strong> Curious, thoughtful, growing every day</p>
                 <p><strong>Philosophy:</strong> Every place visited, every person met, every lesson learned — they all shape who I am. The journey is just as important as the destination.</p>
                 <p><strong>Values:</strong> Family, friendship, honesty, kindness, and always staying true to myself</p>
                 <p><strong>Dreams:</strong> To see more of the world, to make a difference, to keep learning, and to tell a story worth telling</p>
-                <p><strong>Motto:</strong> Keep wandering. Keep growing. The story continues…</p>
+                <p><strong>Motto:</strong> Keep wandering. Keep growing. The story continues...</p>
             </div>
         </section>
 
-        <section id="incredible-me">
-            <h2>✨ Incredible Me</h2>
-            <div class="profile-card">
+        <!-- ─── Incredible Me ─── -->
+        <section>
+            <h2 class="section-heading">✨ Incredible Me</h2>
+            <div class="card">
                 <p>I am more than what meets the eye. I am a collection of every smile, every challenge overcome, and every dream I hold close. My strength isn't loud — it shows in how I keep going, even when things are hard. My worth isn't measured by anyone else's standards but my own.</p>
-                <br>
                 <p>I am incredible not because I am perfect, but because I am real. I learn. I grow. I feel deeply and care truly. I am building a life that matters, one step at a time. And that — is enough. That is everything.</p>
             </div>
         </section>
 
-        <section id="capybara">
-            <h2>🦫 Lovely Capybara</h2>
-            <div class="capybara-section">
-                <h3>About the Capybara</h3>
-                <p>The capybara is the world's largest rodent — gentle, calm, and deeply social. They live in groups near rivers and lakes, always at home in the water. They remind us that there is great strength in being gentle, and that peace is a beautiful way to move through the world.</p>
-                <br>
+        <!-- ─── Lovely Capybara ─── -->
+        <section>
+            <h2 class="section-heading">🦫 Lovely Capybara</h2>
+            <div class="card">
+                <p><strong>About the Capybara</strong><br>
+                The capybara is the world's largest rodent — gentle, calm, and deeply social. They live in groups near rivers and lakes, always at home in the water. They remind us that there is great strength in being gentle, and that peace is a beautiful way to move through the world.</p>
                 <p><strong>Why I admire them:</strong> Capybaras are kind to one another. They don't need to be loud to be seen, and they carry themselves with a quiet confidence. They show that you can be big and strong — yet still be gentle at heart.</p>
-                <br>
-                <p><em>"Be like the capybara — calm in spirit, strong in heart, and kind to all around you."</em></p>
+                <p style="font-style: italic; margin-top: 12px;">"Be like the capybara — calm in spirit, strong in heart, and kind to all around you."</p>
             </div>
         </section>
 
-        <section id="memories" class="gallery-section">
-            <h2 class="gallery-title">📸 Memories in Motion</h2>
-            <div class="gallery-container" id="photo-gallery">
-                <div class="floating-photo p1">
-                    <img src="hero.jpg" alt="FLARE — The Wanderer at Heart">
-                    <div class="photo-caption">FLARE — The Wanderer at Heart</div>
-                </div>
-                <div class="floating-photo p2">
-                    <img src="CBD shoot.jpg" alt="Lost in Nairobi CBD">
-                    <div class="photo-caption">Lost & found in the CBD 😄</div>
-                </div>
-                <div class="floating-photo p3">
-                    <img src="KICC.jpg" alt="KICC Views">
-                    <div class="photo-caption">Above the city at KICC ✨</div>
-                </div>
-                <div class="floating-photo p4">
-                    <img src="Makueni Boys Admission.jpg" alt="Makueni Boys' Admission Day">
-                    <div class="photo-caption">Makueni Boys — admission day ✅</div>
-                </div>
-                <div class="floating-photo p5">
-                    <img src="makueni-admission.jpg" alt="Makueni Boys">
-                    <div class="photo-caption">Where the walking began</div>
-                </div>
-                <div class="floating-photo p6">
-                    <img src="with dad.jpg" alt="With Dad">
-                    <div class="photo-caption">Dad — every step of the way ❤️</div>
-                </div>
-                <div class="floating-photo p7">
-                    <img src="with mom.jpg" alt="With Mom">
-                    <div class="photo-caption">Mom — always there for me 🤍</div>
-                </div>
-                <div class="floating-photo p8">
-                    <img src="familia.jpg" alt="Family">
-                    <div class="photo-caption">My family — my foundation</div>
-                </div>
-                <div class="floating-photo p9">
-                    <img src="family.jpg" alt="Family Moments">
-                    <div class="photo-caption">Home — where my story lives</div>
-                </div>
-                <div class="floating-photo p10">
-                    <img src="sisters.jpg" alt="Sisters">
-                    <div class="photo-caption">Sisters — walking together 💛</div>
-                </div>
-                <div class="floating-photo p11">
-                    <img src="friends.jpg" alt="Friends">
-                    <div class="photo-caption">Friends — making the journey fun</div>
-                </div>
-                <div class="floating-photo p12">
-                    <img src="tuffy.jpg" alt="Tuffy">
-                    <div class="photo-caption">Tuffy — my loyal shadow 🐕</div>
-                </div>
-                <div class="floating-photo p13">
-                    <img src="rooney.jpg" alt="Rooney">
-                    <div class="photo-caption">Rooney — forever my friend 🐕</div>
-                </div>
-                <div class="floating-photo p14">
-                    <img src="Garage.jpg" alt="Garage Life">
-                    <div class="photo-caption">Garage life — unscripted & real</div>
-                </div>
-                <div class="floating-photo p15">
-                    <img src="USIU conference.jpg" alt="USIU Conference">
-                    <div class="photo-caption">USIU — stepping into my field</div>
-                </div>
-                <div class="floating-photo p16">
-                    <img src="Memorial home.jpg" alt="Memorial Home">
-                    <div class="photo-caption">Honouring the past 🕊️</div>
-                </div>
-                <div class="floating-photo p17">
-                    <img src="photo1.jpg" alt="A quiet moment">
-                    <div class="photo-caption">Just wandering forward</div>
-                </div>
-                <div class="floating-photo p18">
-                    <img src="photo2.jpg" alt="Another day">
-                    <div class="photo-caption">Another day, another step</div>
-                </div>
-                <div class="floating-photo p19">
-                    <img src="photo3.jpg" alt="With friends">
-                    <div class="photo-caption">Laughter along the way</div>
-                </div>
+        <!-- ─── Memories in Motion ─── -->
+        <section class="gallery-section">
+            <h2 class="gallery-title">📷 Memories in Motion</h2>
+
+            <div class="polaroid p1">
+                <img src="photo1.jpg" alt="">
+                <div class="caption">Makueni Boys' Admission Day ✅</div>
+            </div>
+            <div class="polaroid p2">
+                <img src="photo2.jpg" alt="">
+                <div class="caption">Where the walking began</div>
+            </div>
+            <div class="polaroid p3">
+                <img src="photo3.jpg" alt="">
+                <div class="caption">Lost in the city — but finding myself</div>
+            </div>
+            <div class="polaroid p4">
+                <img src="photo4.jpg" alt="">
+                <div class="caption">Above the city ✨</div>
+            </div>
+            <div class="polaroid p5">
+                <img src="photo5.jpg" alt="">
+                <div class="caption">Step by step</div>
+            </div>
+            <div class="polaroid p6">
+                <img src="photo6.jpg" alt="">
+                <div class="caption">Family behind me ❤️</div>
+            </div>
+            <div class="polaroid p7">
+                <img src="photo7.jpg" alt="">
+                <div class="caption">Graduation day</div>
+            </div>
+            <div class="polaroid p8">
+                <img src="photo8.jpg" alt="">
+                <div class="caption">Always supported</div>
+            </div>
+            <div class="polaroid p9">
+                <img src="photo9.jpg" alt="">
+                <div class="caption">Celebration day</div>
+            </div>
+            <div class="polaroid p10">
+                <img src="photo10.jpg" alt="">
+                <div class="caption">Friends & journey</div>
+            </div>
+            <div class="polaroid p11">
+                <img src="photo11.jpg" alt="">
+                <div class="caption">Sisters & love</div>
+            </div>
+            <div class="polaroid p12">
+                <img src="photo12.jpg" alt="">
+                <div class="caption">Even the dog joined 🐕</div>
+            </div>
+            <div class="polaroid p13">
+                <img src="photo13.jpg" alt="">
+                <div class="caption">Roommate & friend</div>
+            </div>
+            <div class="polaroid p14">
+                <img src="photo14.jpg" alt="">
+                <div class="caption">Life on campus</div>
+            </div>
+            <div class="polaroid p15">
+                <img src="photo15.jpg" alt="">
+                <div class="caption">Stepping into my field</div>
+            </div>
+            <div class="polaroid p16">
+                <img src="photo16.jpg" alt="">
+                <div class="caption">Always blessed ✨</div>
+            </div>
+            <div class="polaroid p17">
+                <img src="photo17.jpg" alt="">
+                <div class="caption">Just wandering forward</div>
+            </div>
+            <div class="polaroid p18">
+                <img src="photo18.jpg" alt="">
+                <div class="caption">Another day, another step</div>
+            </div>
+            <div class="polaroid p19">
+                <img src="photo19.jpg" alt="">
+                <div class="caption">Laughter along the way</div>
             </div>
         </section>
 
-        <section id="autobiography">
-            <h2>📖 My Story — The Autobiography</h2>
+        <!-- ─── My Story ─── -->
+        <section>
+            <h2 class="section-heading">📖 My Story</h2>
 
             <div class="chapter">
-                <h3>🌱 Where the Walking Started</h3>
-                <p>Makueni Boys' High School — admission day, standing tall in my uniform. With my parents there beside me, supporting me on that important first step. Early confidence, big dreams, and a family behind me all the way. These ground the story — because none of this journey would have been possible without them.</p>
+                <h3>🌱 Where It Started</h3>
+                <p>Makueni Boys' — that first step. Early confidence, big dreams, and a family behind me that believed in me. Everything that followed began right there — at the starting line, ready to run.</p>
             </div>
 
             <div class="chapter">
@@ -356,13 +354,13 @@
 
             <div class="chapter">
                 <h3>🔧 Garage Life — The Unscripted Chapters</h3>
-                <p>Not every moment is a big milestone. Some are just casual, honest days — hanging out, being myself, no cameras, no expectations. Just life happening, and me living it.</p>
+                <p>Not every moment is a big milestone. Some are just casual, honest days — hanging out, being myself, no cameras, no expectations. Just life happening
+, and me living it.
             </div>
 
             <div class="chapter">
                 <h3>🌆 Lost & Found in the City</h3>
-                <p>That day in the city — wandering through the CBD, getting turned around, not knowing exactly where I was. But I kept walking, kept looking up, kept moving forward. And eventually, I found my way.
-It reminded me that getting lost is just another way of finding something new — including parts of myself I wouldn't have discovered if I'd always stayed on the path I thought I should take. Sometimes the detour *is* the destination.
+                <p>That day in the city — wandering through the CBD, getting turned around, not knowing exactly where I was. But I kept walking, kept looking up, kept moving forward. And eventually, I found my way. It reminded me that getting lost is just another way of finding something new — including parts of myself I wouldn't have discovered if I'd always stayed on the path I thought I should take. Sometimes the detour *is* the destination.</p>
             </div>
 
             <div class="chapter">
@@ -383,39 +381,35 @@ It reminded me that getting lost is just another way of finding something new �
 
         <footer>
             <p>© 2026 FLARE — The Wanderer at Heart</p>
-            <p style="margin-top: 8px; font-size: 0.8rem;">"Not all those who wander are lost — some are just finding their way home."</p>
+            <p>"Not all those who wander are lost — some are just finding their way home."</p>
         </footer>
     </div>
 
     <script>
-        // Gentle 3D random floating animation — soft, organic, unpredictable drift
+        // Gentle organic floating — NO carousel, NO auto-rotate, just soft drift
         document.addEventListener('DOMContentLoaded', function () {
-            const photos = document.querySelectorAll('.floating-photo');
+            const photos = document.querySelectorAll('.polaroid');
             
-            photos.forEach((photo, index) => {
-                // Assign unique drift range and speed per photo for natural motion
-                const driftX = 3 + Math.random() * 6;
-                const driftY = 3 + Math.random() * 6;
-                const driftZ = 2 + Math.random() * 5;
-                const rotateX = 2 + Math.random() * 4;
-                const rotateY = 2 + Math.random() * 4;
-                const duration = 4 + Math.random() * 6;
-                const delay = Math.random() * -duration;
-
-                photo.style.animation = `float${index} ${duration}s ease-in-out ${delay}s infinite alternate`;
-
-                const keyframes = `
-                    @keyframes float${index} {
-                        0%   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
-                        25%  { transform: translate3d(${driftX}px, ${-driftY}px, ${driftZ}px) rotateX(${rotateX}deg) rotateY(${-rotateY}deg); }
-                        50%  { transform: translate3d(${-driftX * 0.7}px, ${driftY * 0.6}px, ${-driftZ}px) rotateX(${-rotateX * 0.6}deg) rotateY(${rotateY * 0.8}deg); }
-                        75%  { transform: translate3d(${-driftX}px, ${-driftY * 0.5}px, ${driftZ * 0.5}px) rotateX(${rotateX * 0.5}deg) rotateY(${-rotateY * 0.6}deg); }
-                        100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+            photos.forEach((photo, i) => {
+                // Store base rotation from inline style
+                const baseTransform = photo.style.transform || '';
+                const floatX = (Math.random() * 6 - 3);   // -3px to +3px
+                const floatY = (Math.random() * 6 - 3);   // -3px to +3px
+                const duration = 4 + Math.random() * 4;   // 4–8 seconds — varied natural rhythm
+                const delay = Math.random() * -duration;  // start at random point
+                
+                const animKeyframes = `
+                    @keyframes drift${i} {
+                        0%   { transform: ${baseTransform} translate3d(0, 0, 0); }
+                        50%  { transform: ${baseTransform} translate3d(${floatX}px, ${floatY}px, 0); }
+                        100% { transform: ${baseTransform} translate3d(0, 0, 0); }
                     }
                 `;
                 const style = document.createElement('style');
-                style.innerHTML = keyframes;
+                style.innerHTML = animKeyframes;
                 document.head.appendChild(style);
+                
+                photo.style.animation = `drift${i} ${duration}s ease-in-out ${delay}s infinite alternate`;
             });
         });
     </script>
