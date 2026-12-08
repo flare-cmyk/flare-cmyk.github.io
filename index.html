@@ -3,65 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLARE | The Wanderer at Heart</title>
+    <title>FLARE — The Wanderer at Heart</title>
     <style>
-        :root {
-            --bg-color: #f8f4eb;
-            --text-color: #333;
-            --accent-color: #8b4513;
-            --card-bg: #fff;
-            --border-color: #ccc;
-            --subtitle-color: #555;
-            --tagline-color: #666;
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #1a1a1a;
-            --text-color: #e0e0e0;
-            --accent-color: #d4a574;
-            --card-bg: #2d2d2d;
-            --border-color: #444;
-            --subtitle-color: #b0b0b0;
-            --tagline-color: #a0a0a0;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Georgia', serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            min-height: 100vh;
+            background-color: #f8f4eb;
+            color: #333;
+            line-height: 1.7;
         }
 
-        .theme-toggle-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-        }
-
-        #theme-toggle {
-            background: var(--card-bg);
-            border: 2px solid var(--accent-color);
-            color: var(--text-color);
-            padding: 8px 16px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-family: inherit;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        #theme-toggle:hover {
-            transform: scale(1.05);
-        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
 
         header {
             text-align: center;
@@ -69,313 +22,355 @@
         }
 
         h1 {
-            font-size: 4.5rem;
-            font-weight: bold;
-            letter-spacing: 0.2em;
-            color: var(--text-color);
+            font-size: 4rem;
+            letter-spacing: 0.15em;
+            color: #222;
         }
 
         .subtitle {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-style: italic;
-            color: var(--subtitle-color);
-            margin-top: 10px;
+            color: #666;
+            margin-top: 8px;
         }
 
-        .tagline {
-            max-width: 700px;
-            margin: 30px auto;
-            font-size: 1.1rem;
-            color: var(--tagline-color);
-            font-style: italic;
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: #f8f4eb;
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+            margin-bottom: 40px;
+            z-index: 100;
         }
 
-        .gallery-section {
-            max-width: 1200px;
-            margin: 0 auto 80px;
-            padding: 0 20px;
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
         }
+
+        nav a {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover { text-decoration: underline; }
+
+        section { margin-bottom: 80px; scroll-margin-top: 80px; }
+
+        section h2 {
+            font-size: 1.8rem;
+            color: #222;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 8px;
+        }
+
+        .profile-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .profile-card p { margin-bottom: 12px; }
+
+        .capybara-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .gallery-section { position: relative; min-height: 1000px; }
 
         .gallery-title {
             text-align: center;
             font-size: 1.8rem;
             margin-bottom: 40px;
-            color: var(--subtitle-color);
+            color: #444;
         }
 
         .gallery-container {
             position: relative;
-            min-height: 1000px;
+            min-height: 900px;
         }
 
         .floating-photo {
             position: absolute;
-            width: 180px;
-            background-color: var(--card-bg);
+            width: 170px;
+            background-color: #fff;
             padding: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
+            transition: transform 0.3s ease;
         }
 
         .floating-photo img {
             width: 100%;
-            height: 220px;
+            height: 210px;
             object-fit: cover;
-            display: block;
         }
 
         .floating-photo:hover {
             transform: scale(1.05) translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-            z-index: 20;
+            z-index: 10;
         }
 
         .photo-caption {
-            padding: 8px 5px;
+            padding: 6px;
             font-size: 0.75rem;
             text-align: center;
-            color: var(--subtitle-color);
+            color: #555;
             font-style: italic;
         }
 
-        .p1 { top: 0; left: 50%; transform: translateX(-50%) rotate(0deg); width: 260px; }
-        .p1 img { height: 320px; }
-
-        .p2 { top: 80px; left: 3%; transform: rotate(-4deg); }
-        .p3 { top: 60px; right: 5%; transform: rotate(3deg); }
-        
-        .p4 { top: 260px; left: 12%; transform: rotate(-3deg); }
-        .p5 { top: 280px; left: 30%; transform: rotate(4deg); }
-        .p6 { top: 250px; right: 28%; transform: rotate(-5deg); }
-        .p7 { top: 270px; right: 5%; transform: rotate(2deg); }
-
-        .p8 { top: 480px; left: 5%; transform: rotate(3deg); }
-        .p9 { top: 500px; left: 22%; transform: rotate(-3deg); }
-        .p10 { top: 460px; left: 42%; transform: rotate(1deg); }
-        .p11 { top: 490px; right: 20%; transform: rotate(-4deg); }
-        .p12 { top: 470px; right: 5%; transform: rotate(5deg); }
-
-        .p13 { top: 700px; left: 8%; transform: rotate(-1deg); }
-        .p14 { top: 720px; left: 30%; transform: rotate(3deg); }
-        .p15 { top: 690px; right: 32%; transform: rotate(-3deg); }
-        .p16 { top: 710px; right: 10%; transform: rotate(2deg); }
-
-        .p17 { top: 900px; left: 15%; transform: rotate(-2deg); }
-        .p18 { top: 880px; left: 40%; transform: rotate(2deg); }
-        .p19 { top: 910px; right: 15%; transform: rotate(-3deg); }
-
-        .chapters-section {
-            max-width: 900px;
-            margin: 0 auto 80px;
-            padding: 0 20px;
-        }
+        .p1 { top: 0; left: 50%; transform: translateX(-50%) rotate(0deg); width: 240px; }
+        .p1 img { height: 300px; }
+        .p2 { top: 70px; left: 2%; transform: rotate(-4deg); }
+        .p3 { top: 50px; right: 3%; transform: rotate(3deg); }
+        .p4 { top: 250px; left: 8%; transform: rotate(-3deg); }
+        .p5 { top: 270px; left: 28%; transform: rotate(4deg); }
+        .p6 { top: 240px; right: 28%; transform: rotate(-5deg); }
+        .p7 { top: 260px; right: 3%; transform: rotate(2deg); }
+        .p8 { top: 460px; left: 3%; transform: rotate(3deg); }
+        .p9 { top: 480px; left: 20%; transform: rotate(-3deg); }
+        .p10 { top: 440px; left: 40%; transform: rotate(1deg); }
+        .p11 { top: 470px; right: 18%; transform: rotate(-4deg); }
+        .p12 { top: 450px; right: 3%; transform: rotate(5deg); }
+        .p13 { top: 680px; left: 5%; transform: rotate(-1deg); }
+        .p14 { top: 700px; left: 28%; transform: rotate(3deg); }
+        .p15 { top: 670px; right: 30%; transform: rotate(-3deg); }
+        .p16 { top: 690px; right: 5%; transform: rotate(2deg); }
+        .p17 { top: 880px; left: 12%; transform: rotate(-2deg); }
+        .p18 { top: 860px; left: 38%; transform: rotate(2deg); }
+        .p19 { top: 890px; right: 12%; transform: rotate(-3deg); }
 
         .chapter {
-            margin-bottom: 50px;
+            margin-bottom: 40px;
             padding-bottom: 30px;
-            border-bottom: 1px dashed var(--border-color);
+            border-bottom: 1px dashed #ccc;
         }
 
-        .chapter h2 {
-            font-size: 1.5rem;
-            color: var(--text-color);
-            margin-bottom: 15px;
-            border-left: 4px solid var(--accent-color);
-            padding-left: 15px;
+        .chapter h3 {
+            font-size: 1.4rem;
+            color: #222;
+            margin-bottom: 12px;
+            border-left: 4px solid #8b4513;
+            padding-left: 12px;
         }
 
-        .chapter p {
-            color: var(--subtitle-color);
-            font-size: 1.05rem;
-        }
+        .chapter p { color: #555; }
 
         footer {
             text-align: center;
-            padding: 30px;
-            color: var(--subtitle-color);
+            padding: 40px 20px;
+            color: #888;
             font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+            margin-top: 60px;
         }
 
         @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; letter-spacing: 0.1em; }
-            .subtitle { font-size: 1.1rem; }
-            
+            h1 { font-size: 2.2rem; }
             .gallery-container { position: static; min-height: auto; }
             .floating-photo {
                 position: static;
-                width: 80% !important;
+                width: 75% !important;
                 margin: 15px auto;
                 transform: none !important;
             }
-            .floating-photo img { height: 200px; }
         }
     </style>
 </head>
 <body>
-    <div class="theme-toggle-container">
-        <button id="theme-toggle">🌙 Dark Mode</button>
+    <div class="container">
+        <header>
+            <h1>FLARE</h1>
+            <p class="subtitle">The Wanderer at Heart</p>
+            <p style="max-width: 600px; margin: 20px auto; font-style: italic; color: #666;">
+                "This is not just a story of places I have been. It is the story of the person I became while walking through them."
+            </p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#profile">Character Profile</a></li>
+                <li><a href="#incredible-me">Incredible Me</a></li>
+                <li><a href="#capybara">Lovely Capybara</a></li>
+                <li><a href="#memories">Memories in Motion</a></li>
+                <li><a href="#autobiography">My Story</a></li>
+            </ul>
+        </nav>
+
+        <section id="profile">
+            <h2>🌟 Character Profile</h2>
+            <div class="profile-card">
+                <p><strong>Name:</strong> FLARE</p>
+                <p><strong>Title:</strong> The Wanderer at Heart</p>
+                <p><strong>Nature:</strong> Curious, thoughtful, growing every day</p>
+                <p><strong>Philosophy:</strong> Every place visited, every person met, every lesson learned — they all shape who I am. The journey is just as important as the destination.</p>
+                <p><strong>Values:</strong> Family, friendship, honesty, kindness, and always staying true to myself</p>
+                <p><strong>Dreams:</strong> To see more of the world, to make a difference, to keep learning, and to tell a story worth telling</p>
+                <p><strong>Motto:</strong> Keep wandering. Keep growing. The story continues…</p>
+            </div>
+        </section>
+
+        <section id="incredible-me">
+            <h2>✨ Incredible Me</h2>
+            <div class="profile-card">
+                <p>I am more than what meets the eye. I am a collection of every smile, every challenge overcome, and every dream I hold close. My strength isn't loud — it shows in how I keep going, even when things are hard. My worth isn't measured by anyone else's standards but my own.</p>
+                <br>
+                <p>I am incredible not because I am perfect, but because I am real. I learn. I grow. I feel deeply and care truly. I am building a life that matters, one step at a time. And that — is enough. That is everything.</p>
+            </div>
+        </section>
+
+        <section id="capybara">
+            <h2>🦫 Lovely Capybara</h2>
+            <div class="capybara-section">
+                <h3>About the Capybara</h3>
+                <p>The capybara is the world's largest rodent — gentle, calm, and deeply social. They live in groups near rivers and lakes, always at home in the water. They remind us that there is great strength in being gentle, and that peace is a beautiful way to move through the world.</p>
+                <br>
+                <p><strong>Why I admire them:</strong> Capybaras are kind to one another. They don't need to be loud to be seen, and they carry themselves with a quiet confidence. They show that you can be big and strong — yet still be gentle at heart.</p>
+                <br>
+                <p><em>"Be like the capybara — calm in spirit, strong in heart, and kind to all around you."</em></p>
+            </div>
+        </section>
+
+        <section id="memories" class="gallery-section">
+            <h2 class="gallery-title">📸 Memories in Motion</h2>
+            <div class="gallery-container">
+                <div class="floating-photo p1">
+                    <img src="hero.jpg" alt="FLARE — The Wanderer at Heart">
+                    <div class="photo-caption">FLARE — The Wanderer at Heart</div>
+                </div>
+                <div class="floating-photo p2">
+                    <img src="CBD shoot.jpg" alt="Lost in Nairobi CBD">
+                    <div class="photo-caption">Lost & found in the CBD 😄</div>
+                </div>
+                <div class="floating-photo p3">
+                    <img src="KICC.jpg" alt="KICC Views">
+                    <div class="photo-caption">Above the city at KICC ✨</div>
+                </div>
+                <div class="floating-photo p4">
+                    <img src="Makueni Boys Admission.jpg" alt="Makueni Boys' Admission Day">
+                    <div class="photo-caption">Makueni Boys — admission day ✅</div>
+                </div>
+                <div class="floating-photo p5">
+                    <img src="makueni-admission.jpg" alt="Makueni Boys">
+                    <div class="photo-caption">Where the walking began</div>
+                </div>
+                <div class="floating-photo p6">
+                    <img src="with dad.jpg" alt="With Dad">
+                    <div class="photo-caption">Dad — every step of the way ❤️</div>
+                </div>
+                <div class="floating-photo p7">
+                    <img src="with mom.jpg" alt="With Mom">
+                    <div class="photo-caption">Mom — always there for me 🤍</div>
+                </div>
+                <div class="floating-photo p8">
+                    <img src="familia.jpg" alt="Family">
+                    <div class="photo-caption">My family — my foundation</div>
+                </div>
+                <div class="floating-photo p9">
+                    <img src="family.jpg" alt="Family Moments">
+                    <div class="photo-caption">Home — where my story lives</div>
+                </div>
+                <div class="floating-photo p10">
+                    <img src="sisters.jpg" alt="Sisters">
+                    <div class="photo-caption">Sisters — walking together 💛</div>
+                </div>
+                <div class="floating-photo p11">
+                    <img src="friends.jpg" alt="Friends">
+                    <div class="photo-caption">Friends — making the journey fun</div>
+                </div>
+                <div class="floating-photo p12">
+                    <img src="tuffy.jpg" alt="Tuffy">
+                    <div class="photo-caption">Tuffy — my loyal shadow 🐕</div>
+                </div>
+                <div class="floating-photo p13">
+                    <img src="rooney.jpg" alt="Rooney">
+                    <div class="photo-caption">Rooney — forever my friend 🐕</div>
+                </div>
+                <div class="floating-photo p14">
+                    <img src="Garage.jpg" alt="Garage Life">
+                    <div class="photo-caption">Garage life — unscripted & real</div>
+                </div>
+                <div class="floating-photo p15">
+                    <img src="USIU conference.jpg" alt="USIU Conference">
+                    <div class="photo-caption">USIU — stepping into my field</div>
+                </div>
+                <div class="floating-photo p16">
+                    <img src="Memorial home.jpg" alt="Memorial Home">
+                    <div class="photo-caption">Honouring the past 🕊️</div>
+                </div>
+                <div class="floating-photo p17">
+                    <img src="photo1.jpg" alt="A quiet moment">
+                    <div class="photo-caption">Just wandering forward</div>
+                </div>
+                <div class="floating-photo p18">
+                    <img src="photo2.jpg" alt="Another day">
+                    <div class="photo-caption">Another day, another step</div>
+                </div>
+                <div class="floating-photo p19">
+                    <img src="photo3.jpg" alt="With friends">
+                    <div class="photo-caption">Laughter along the way</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="autobiography">
+            <h2>📖 My Story — The Autobiography</h2>
+
+            <div class="chapter">
+                <h3>🌱 Where the Walking Started</h3>
+                <p>Makueni Boys' High School — admission day, standing tall in my uniform. With my parents there beside me, supporting me on that important first step. Early confidence, big dreams, and a family behind me all the way. These ground the story — because none of this journey would have been possible without them.</p>
+            </div>
+
+            <div class="chapter">
+                <h3>💛 Family & Loved Ones</h3>
+                <p>The people who are always my home. My sisters, my friends, and every face that makes me feel I belong. They don't just walk beside me — they make the journey worth taking.</p>
+            </div>
+
+            <div class="chapter">
+                <h3>🐾 Paws That Walked With Me</h3>
+                <p>Tuffy and Rooney — my loyal companions who turned ordinary days into little adventures. They may not be beside me now, but their love left prints on my heart that will never fade.</p>
+            </div>
+
+            <div class="chapter">
+                <h3>🔧 Garage Life — The Unscripted Chapters</h3>
+                <p>Not every moment is a big milestone. Some are just casual, honest days — hanging out, being myself, no cameras, no expectations. Just life happening, and me living it.</p>
+            </div>
+
+            <div class="chapter">
+                <h3>🌆 Lost & Found in the City</h3>
+                <p>That day in the city — wandering through the CBD, getting turned around, not knowing exactly
+where I was. But I kept walking, kept looking up, kept moving forward. And eventually, I found my way. It reminded me that getting lost is just another way of finding something new — including parts of myself I wouldn't have discovered if I'd always stayed on the path I thought I should take. Sometimes the detour *is* the destination.
+            </div>
+
+            <div class="chapter">
+                <h3>📚 Learning Beyond the Classroom</h3>
+                <p>Criminology & Criminal Justice Conference at USIU — stepping into the wider world of my field. Nairobi Memorial Home — honouring the past, valuing every life, carrying the memory forward. Knowledge that walked out of books and shaped the way I see the world. Education didn't just happen in lecture halls. It happened in conversations, in listening to stories, in standing where history was made and understanding that I too have a part to play in how the story continues.</p>
+            </div>
+
+            <div class="chapter">
+                <h3>🌍 The Road Ahead</h3>
+                <p>This isn't the end — it's just the beginning of the next chapter. There will be more cities to wander, more lessons to learn, more people to meet, and more versions of myself to discover. I don't have every answer, and I don't know exactly where the road leads. But I know who I am, I know what matters, and I know I'm not walking alone. That's enough. That's always been enough.</p>
+            </div>
+
+            <div class="chapter">
+                <h3>✨ In the End</h3>
+                <p>My story is still being written. And I am the one holding the pen.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 FLARE — The Wanderer at Heart</p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">"Not all those who wander are lost — some are just finding their way home."</p>
+        </footer>
     </div>
-
-    <header>
-        <h1>FLARE</h1>
-        <p class="subtitle">The Wanderer at Heart</p>
-        <p class="tagline">"This is not just a story of places I have been. It is the story of the person I became while walking through them."</p>
-    </header>
-
-    <div class="gallery-section">
-        <h2 class="gallery-title">✨ Memories in Motion</h2>
-        <div class="gallery-container">
-            <div class="floating-photo p1">
-                <img src="hero.jpg" alt="FLARE — The Wanderer at Heart">
-                <div class="photo-caption">FLARE — The Wanderer at Heart</div>
-            </div>
-
-            <div class="floating-photo p2">
-                <img src="CBD shoot.jpg" alt="Lost in Nairobi CBD">
-                <div class="photo-caption">Lost & found in the CBD 😄</div>
-            </div>
-            <div class="floating-photo p3">
-                <img src="KICC.jpg" alt="KICC Views">
-                <div class="photo-caption">Above the city at KICC ✨</div>
-            </div>
-
-            <div class="floating-photo p4">
-                <img src="Makueni Boys Admission.jpg" alt="Makueni Boys' Admission Day">
-                <div class="photo-caption">Makueni Boys — my admission day ✅</div>
-            </div>
-            <div class="floating-photo p5">
-                <img src="makueni-admission.jpg" alt="Makueni Boys">
-                <div class="photo-caption">Where the walking began</div>
-            </div>
-            <div class="floating-photo p6">
-                <img src="with dad.jpg" alt="With Dad">
-                <div class="photo-caption">Dad — every step of the way ❤️</div>
-            </div>
-            <div class="floating-photo p7">
-                <img src="with mom.jpg" alt="With Mom">
-                <div class="photo-caption">Mom — always there for me 🤍</div>
-            </div>
-
-            <div class="floating-photo p8">
-                <img src="familia.jpg" alt="Family">
-                <div class="photo-caption">My family — my foundation</div>
-            </div>
-            <div class="floating-photo p9">
-                <img src="family.jpg" alt="Family Moments">
-                <div class="photo-caption">Home — where my story lives</div>
-            </div>
-            <div class="floating-photo p10">
-                <img src="sisters.jpg" alt="Sisters">
-                <div class="photo-caption">Sisters — walking together 💛</div>
-            </div>
-            <div class="floating-photo p11">
-                <img src="friends.jpg" alt="Friends">
-                <div class="photo-caption">Friends — making the journey fun</div>
-            </div>
-            <div class="floating-photo p12">
-                <img src="tuffy.jpg" alt="Tuffy">
-                <div class="photo-caption">Tuffy — my loyal shadow 🐕</div>
-            </div>
-            <div class="floating-photo p13">
-                <img src="rooney.jpg" alt="Rooney">
-                <div class="photo-caption">Rooney — forever my friend 🐕</div>
-            </div>
-
-            <div class="floating-photo p14">
-                <img src="Garage.jpg" alt="Garage Life">
-                <div class="photo-caption">Garage life — unscripted & real</div>
-            </div>
-            <div class="floating-photo p15">
-                <img src="USIU conference.jpg" alt="USIU Conference">
-                <div class="photo-caption">USIU — stepping into my field</div>
-            </div>
-            <div class="floating-photo p16">
-                <img src="Memorial home.jpg" alt="Memorial Home">
-                <div class="photo-caption">Honouring the past 🕊️</div>
-            </div>
-
-            <div class="floating-photo p17">
-                <img src="photo1.jpg" alt="A quiet moment">
-                <div class="photo-caption">Just wandering forward</div>
-            </div>
-            <div class="floating-photo p18">
-                <img src="photo2.jpg" alt="Another day">
-                <div class="photo-caption">Another day, another step</div>
-            </div>
-            <div class="floating-photo p19">
-                <img src="photo3.jpg" alt="With friends">
-                <div class="photo-caption">Laughter along the way</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="chapters-section">
-        <div class="chapter">
-            <h2>🌱 Where the Walking Started</h2>
-            <p>Makueni Boys' High School — admission day, standing tall in my uniform. With my parents there beside me, supporting me on that important first step. Early confidence, big dreams, and a family behind me all the way. These ground the story — because none of this journey would have been possible without them.</p>
-        </div>
-
-        <div class="chapter">
-            <h2>💛 Family & Loved Ones</h2>
-            <p>The people who are always my home. My sisters, my friends, and every face that makes me feel I belong. They don't just walk beside me — they make the journey worth taking.</p>
-        </div>
-
-        <div class="chapter">
-            <h2>🐾 Paws That Walked With Me</h2>
-            <p>Tuffy and Rooney — my loyal companions who turned ordinary days into little adventures. They may not be beside me now, but their love left prints on my heart that will never fade.</p>
-        </div>
-
-        <div class="chapter">
-            <h2>🔧 Garage Life — The Unscripted Chapters</h2>
-            <p>Not every moment is a big milestone. Some are just casual, honest days — hanging out, being myself, no cameras, no expectations. Just life happening, and me living it.</p>
-        </div>
-
-        <div class="chapter">
-            <h2>📚 Learning Beyond the Classroom</h2>
-            <p>Criminology & Criminal Justice Conference at USIU — stepping into the wider world of my field. Nairobi Memorial Home — honouring the past, valuing every life, carrying the memory forward. Knowledge that walked out of books and shaped the way I see the world.</p>
-        </div>
-
-        <div class="chapter">
-            <h2>🌆 Lost & Found in the City</h2>
-            <p>Got lost in Nairobi CBD… so I turned it into a photoshoot instead 😄 Sometimes the wrong turn is just a better story waiting to happen.</p>
-        </div>
-
-        <div class="chapter">
-            <h2>🏙️ Above the City at KICC</h2>
-            <p>A different day, a different view. Standing tall at KICC — the city looked different from up there, and so did I. Still wandering, just seeing further now ✨</p>
-        </div>
-
-        <div class="chapter">
-            <h2>⚖️ The Road Ahead</h2>
-            <p>Every photo, every person, every detour — they all brought me here. Still wandering, still learning, still the same wanderer at heart. The story continues…</p>
-        </div>
-    </div>
-
-    <footer>
-        <p>FLARE — The Wanderer at Heart © 2026</p>
-    </footer>
-
-    <script>
-        const toggle = document.getElementById('theme-toggle');
-        const root = document.documentElement;
-
-        if (localStorage.getItem('theme') === 'dark') {
-            root.setAttribute('data-theme', 'dark');
-            toggle.textContent = '☀️ Light Mode';
-        }
-
-        toggle.addEventListener('click', () => {
-            if (root.getAttribute('data-theme') === 'dark') {
-                root.setAttribute('data-theme', 'light');
-                toggle.textContent = '🌙 Dark Mode';
-                localStorage.setItem('theme', 'light');
-            } else {
-                root.setAttribute('data-theme', 'dark');
-                toggle.textContent = '☀️ Light Mode';
-                localStorage.setItem('theme', 'dark');
-            }
-        });
-    </script>
 </body>
 </html>
