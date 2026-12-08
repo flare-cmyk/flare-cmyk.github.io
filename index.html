@@ -5,21 +5,64 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FLARE | The Wanderer at Heart</title>
     <style>
+        :root {
+            --bg-color: #f8f4eb;
+            --text-color: #333;
+            --accent-color: #8b4513;
+            --card-bg: #fff;
+            --border-color: #ccc;
+            --subtitle-color: #555;
+            --tagline-color: #666;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --accent-color: #d4a574;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --subtitle-color: #b0b0b0;
+            --tagline-color: #a0a0a0;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         body {
             font-family: 'Georgia', serif;
-            background-color: #f8f4eb;
-            color: #333;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
             min-height: 100vh;
         }
 
-        /* Header Section */
+        .theme-toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        #theme-toggle {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: inherit;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        #theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
         header {
             text-align: center;
             padding: 60px 20px 40px;
@@ -29,13 +72,13 @@
             font-size: 4.5rem;
             font-weight: bold;
             letter-spacing: 0.2em;
-            color: #222;
+            color: var(--text-color);
         }
 
         .subtitle {
             font-size: 1.5rem;
             font-style: italic;
-            color: #555;
+            color: var(--subtitle-color);
             margin-top: 10px;
         }
 
@@ -43,11 +86,10 @@
             max-width: 700px;
             margin: 30px auto;
             font-size: 1.1rem;
-            color: #666;
+            color: var(--tagline-color);
             font-style: italic;
         }
 
-        /* Floating Photo Gallery */
         .gallery-section {
             max-width: 1200px;
             margin: 0 auto 80px;
@@ -58,18 +100,18 @@
             text-align: center;
             font-size: 1.8rem;
             margin-bottom: 40px;
-            color: #444;
+            color: var(--subtitle-color);
         }
 
         .gallery-container {
             position: relative;
-            min-height: 900px;
+            min-height: 1000px;
         }
 
         .floating-photo {
             position: absolute;
             width: 180px;
-            background-color: #fff;
+            background-color: var(--card-bg);
             padding: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -93,37 +135,36 @@
             padding: 8px 5px;
             font-size: 0.75rem;
             text-align: center;
-            color: #555;
+            color: var(--subtitle-color);
             font-style: italic;
         }
 
-        /* Photo Positions & Rotations */
         .p1 { top: 0; left: 50%; transform: translateX(-50%) rotate(0deg); width: 260px; }
         .p1 img { height: 320px; }
 
         .p2 { top: 80px; left: 3%; transform: rotate(-4deg); }
         .p3 { top: 60px; right: 5%; transform: rotate(3deg); }
+        
+        .p4 { top: 260px; left: 12%; transform: rotate(-3deg); }
+        .p5 { top: 280px; left: 30%; transform: rotate(4deg); }
+        .p6 { top: 250px; right: 28%; transform: rotate(-5deg); }
+        .p7 { top: 270px; right: 5%; transform: rotate(2deg); }
 
-        .p4 { top: 320px; left: 8%; transform: rotate(-2deg); }
-        .p5 { top: 300px; left: 28%; transform: rotate(4deg); }
-        .p6 { top: 340px; right: 30%; transform: rotate(-5deg); }
-        .p7 { top: 280px; right: 5%; transform: rotate(2deg); }
+        .p8 { top: 480px; left: 5%; transform: rotate(3deg); }
+        .p9 { top: 500px; left: 22%; transform: rotate(-3deg); }
+        .p10 { top: 460px; left: 42%; transform: rotate(1deg); }
+        .p11 { top: 490px; right: 20%; transform: rotate(-4deg); }
+        .p12 { top: 470px; right: 5%; transform: rotate(5deg); }
 
-        .p8 { top: 520px; left: 5%; transform: rotate(3deg); }
-        .p9 { top: 540px; left: 24%; transform: rotate(-3deg); }
-        .p10 { top: 500px; left: 45%; transform: rotate(1deg); }
-        .p11 { top: 530px; right: 22%; transform: rotate(-4deg); }
-        .p12 { top: 510px; right: 5%; transform: rotate(5deg); }
+        .p13 { top: 700px; left: 8%; transform: rotate(-1deg); }
+        .p14 { top: 720px; left: 30%; transform: rotate(3deg); }
+        .p15 { top: 690px; right: 32%; transform: rotate(-3deg); }
+        .p16 { top: 710px; right: 10%; transform: rotate(2deg); }
 
-        .p13 { top: 740px; left: 10%; transform: rotate(-1deg); }
-        .p14 { top: 760px; left: 32%; transform: rotate(3deg); }
-        .p15 { top: 730px; right: 35%; transform: rotate(-3deg); }
-        .p16 { top: 750px; right: 12%; transform: rotate(2deg); }
+        .p17 { top: 900px; left: 15%; transform: rotate(-2deg); }
+        .p18 { top: 880px; left: 40%; transform: rotate(2deg); }
+        .p19 { top: 910px; right: 15%; transform: rotate(-3deg); }
 
-        .p17 { top: 940px; left: 20%; transform: rotate(-2deg); }
-        .p18 { top: 920px; right: 20%; transform: rotate(4deg); }
-
-        /* Chapters Section */
         .chapters-section {
             max-width: 900px;
             margin: 0 auto 80px;
@@ -133,30 +174,29 @@
         .chapter {
             margin-bottom: 50px;
             padding-bottom: 30px;
-            border-bottom: 1px dashed #ccc;
+            border-bottom: 1px dashed var(--border-color);
         }
 
         .chapter h2 {
             font-size: 1.5rem;
-            color: #222;
+            color: var(--text-color);
             margin-bottom: 15px;
-            border-left: 4px solid #8b4513;
+            border-left: 4px solid var(--accent-color);
             padding-left: 15px;
         }
 
         .chapter p {
-            color: #555;
+            color: var(--subtitle-color);
             font-size: 1.05rem;
         }
 
         footer {
             text-align: center;
             padding: 30px;
-            color: #888;
+            color: var(--subtitle-color);
             font-size: 0.9rem;
         }
 
-        /* Mobile Responsiveness */
         @media (max-width: 768px) {
             h1 { font-size: 2.5rem; letter-spacing: 0.1em; }
             .subtitle { font-size: 1.1rem; }
@@ -173,23 +213,24 @@
     </style>
 </head>
 <body>
+    <div class="theme-toggle-container">
+        <button id="theme-toggle">🌙 Dark Mode</button>
+    </div>
+
     <header>
         <h1>FLARE</h1>
         <p class="subtitle">The Wanderer at Heart</p>
         <p class="tagline">"This is not just a story of places I have been. It is the story of the person I became while walking through them."</p>
     </header>
 
-    <!-- Floating Photo Gallery -->
     <div class="gallery-section">
         <h2 class="gallery-title">✨ Memories in Motion</h2>
         <div class="gallery-container">
-            <!-- Hero Photo -->
             <div class="floating-photo p1">
                 <img src="hero.jpg" alt="FLARE — The Wanderer at Heart">
                 <div class="photo-caption">FLARE — The Wanderer at Heart</div>
             </div>
 
-            <!-- City Adventures -->
             <div class="floating-photo p2">
                 <img src="CBD shoot.jpg" alt="Lost in Nairobi CBD">
                 <div class="photo-caption">Lost & found in the CBD 😄</div>
@@ -199,77 +240,76 @@
                 <div class="photo-caption">Above the city at KICC ✨</div>
             </div>
 
-            <!-- Where It Started -->
             <div class="floating-photo p4">
-                <img src="makueni-admission.jpg" alt="Makueni Boys Admission">
-                <div class="photo-caption">Makueni Boys — where it began</div>
+                <img src="Makueni Boys Admission.jpg" alt="Makueni Boys' Admission Day">
+                <div class="photo-caption">Makueni Boys — my admission day ✅</div>
             </div>
             <div class="floating-photo p5">
+                <img src="makueni-admission.jpg" alt="Makueni Boys">
+                <div class="photo-caption">Where the walking began</div>
+            </div>
+            <div class="floating-photo p6">
                 <img src="with dad.jpg" alt="With Dad">
                 <div class="photo-caption">Dad — every step of the way ❤️</div>
             </div>
-            <div class="floating-photo p6">
+            <div class="floating-photo p7">
                 <img src="with mom.jpg" alt="With Mom">
                 <div class="photo-caption">Mom — always there for me 🤍</div>
             </div>
-            <div class="floating-photo p7">
+
+            <div class="floating-photo p8">
                 <img src="familia.jpg" alt="Family">
                 <div class="photo-caption">My family — my foundation</div>
             </div>
-
-            <!-- Loved Ones & Friends -->
-            <div class="floating-photo p8">
+            <div class="floating-photo p9">
                 <img src="family.jpg" alt="Family Moments">
                 <div class="photo-caption">Home — where my story lives</div>
             </div>
-            <div class="floating-photo p9">
+            <div class="floating-photo p10">
                 <img src="sisters.jpg" alt="Sisters">
                 <div class="photo-caption">Sisters — walking together 💛</div>
             </div>
-            <div class="floating-photo p10">
+            <div class="floating-photo p11">
                 <img src="friends.jpg" alt="Friends">
                 <div class="photo-caption">Friends — making the journey fun</div>
             </div>
-            <div class="floating-photo p11">
+            <div class="floating-photo p12">
                 <img src="tuffy.jpg" alt="Tuffy">
                 <div class="photo-caption">Tuffy — my loyal shadow 🐕</div>
             </div>
-            <div class="floating-photo p12">
+            <div class="floating-photo p13">
                 <img src="rooney.jpg" alt="Rooney">
                 <div class="photo-caption">Rooney — forever my friend 🐕</div>
             </div>
 
-            <!-- Real Life & Learning -->
-            <div class="floating-photo p13">
+            <div class="floating-photo p14">
                 <img src="Garage.jpg" alt="Garage Life">
                 <div class="photo-caption">Garage life — unscripted & real</div>
             </div>
-            <div class="floating-photo p14">
+            <div class="floating-photo p15">
                 <img src="USIU conference.jpg" alt="USIU Conference">
                 <div class="photo-caption">USIU — stepping into my field</div>
             </div>
-            <div class="floating-photo p15">
+            <div class="floating-photo p16">
                 <img src="Memorial home.jpg" alt="Memorial Home">
                 <div class="photo-caption">Honouring the past 🕊️</div>
             </div>
-            <div class="floating-photo p16">
+
+            <div class="floating-photo p17">
                 <img src="photo1.jpg" alt="A quiet moment">
                 <div class="photo-caption">Just wandering forward</div>
             </div>
-
-            <!-- Extra Memories -->
-            <div class="floating-photo p17">
+            <div class="floating-photo p18">
                 <img src="photo2.jpg" alt="Another day">
                 <div class="photo-caption">Another day, another step</div>
             </div>
-            <div class="floating-photo p18">
+            <div class="floating-photo p19">
                 <img src="photo3.jpg" alt="With friends">
                 <div class="photo-caption">Laughter along the way</div>
             </div>
         </div>
     </div>
 
-    <!-- Chapters Section -->
     <div class="chapters-section">
         <div class="chapter">
             <h2>🌱 Where the Walking Started</h2>
@@ -315,5 +355,27 @@
     <footer>
         <p>FLARE — The Wanderer at Heart © 2026</p>
     </footer>
+
+    <script>
+        const toggle = document.getElementById('theme-toggle');
+        const root = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+            toggle.textContent = '☀️ Light Mode';
+        }
+
+        toggle.addEventListener('click', () => {
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                toggle.textContent = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                toggle.textContent = '☀️ Light Mode';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
 </body>
 </html>
