@@ -3,417 +3,427 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLARE — The Wanderer at Heart</title>
+    <title>Flare</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
 
-        :root {
-            --bg: #faf5f9;
-            --text: #3a2c3b;
-            --accent: #9d65c9;
-            --accent-light: #d4b9eb;
-            --accent-soft: #e9d5f6;
-            --card-bg: #fff;
-            --divider: #d4b9eb;
-            --hover: #b888e0;
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: Georgia, 'Times New Roman', serif;
-            background-color: var(--bg);
-            color: var(--text);
+            color: #fff;
             line-height: 1.7;
-            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 750px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        header {
-            text-align: center;
-            padding: 60px 20px 50px;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            letter-spacing: 0.3em;
-            font-weight: normal;
-            margin-bottom: 8px;
-            color: #2d202e;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            font-style: italic;
-            color: #7b637d;
-            margin-bottom: 16px;
-        }
-
-        .tagline {
-            max-width: 550px;
-            margin: 0 auto;
-            font-style: italic;
-            color: #867088;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        section {
-            margin-bottom: 70px;
-        }
-
-        .section-heading {
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            padding-bottom: 6px;
-            border-bottom: 2px solid var(--divider);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #5c3b6e;
-        }
-
-        .card {
-            background: var(--card-bg);
-            padding: 28px;
-            border-radius: 8px;
-            box-shadow: 0 2px 12px rgba(157, 101, 201, 0.08);
-            border: 1px solid var(--accent-soft);
-        }
-
-        .card p { margin-bottom: 10px; }
-        .card p:last-child { margin-bottom: 0; }
-
-        /* ─── Memories in Motion: Scattered Polaroids — NO CAROUSEL ─── */
-        .gallery-section {
-            position: relative;
-            min-height: 1000px;
-        }
-
-        .gallery-title {
-            text-align: center;
-            font-size: 1.6rem;
-            margin-bottom: 40px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--divider);
-            color: #5c3b6e;
-        }
-
-        .polaroid {
-            position: absolute;
-            width: 160px;
-            background: #fff;
-            padding: 12px 12px 40px;
-            box-shadow: 0 6px 18px rgba(157, 101, 201, 0.12);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-            border-radius: 2px;
-        }
-
-        .polaroid img {
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
-            display: block;
-            border-radius: 2px;
-        }
-
-        .polaroid .caption {
-            position: absolute;
-            bottom: 10px;
+        .progress-bar {
+            position: fixed;
+            top: 0;
             left: 0;
-            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5cf6, #d8b4fe);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .side-nav {
+            position: fixed;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid rgba(167, 139, 250, 0.4);
+            background: transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #8b5cf6;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+            transform: scale(1.3);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            font-size: 0.7rem;
-            color: #7b637d;
-            padding: 0 8px;
-            line-height: 1.3;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
 
-        .polaroid:hover {
-            z-index: 10;
-            transform: scale(1.03);
-            box-shadow: 0 10px 25px rgba(157, 101, 201, 0.18);
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(26, 15, 46, 0.65) 0%, rgba(45, 27, 78, 0.55) 50%, rgba(26, 15, 46, 0.75) 100%);
+            z-index: 1;
         }
 
-        /* Exact scattered positions — NO CAROUSEL BEHAVIOR */
-        .p1  { top: 10px;   left: 10px;     transform: rotate(-5deg); }
-        .p2  { top: 5px;    left: 190px;    transform: rotate(3deg); }
-        .p3  { top: 0;      left: 370px;    transform: rotate(-2deg); width: 180px; padding-bottom: 45px; }
-        .p3 img { height: 180px; }
-        .p4  { top: 20px;   right: 15px;    transform: rotate(6deg); }
-        .p5  { top: 170px;  left: 20px;     transform: rotate(-4deg); }
-        .p6  { top: 160px;  left: 200px;    transform: rotate(5deg); }
-        .p7  { top: 150px;  left: 380px;    transform: rotate(-6deg); }
-        .p8  { top: 165px;  right: 20px;    transform: rotate(4deg); }
-        .p9  { top: 320px;  left: 25px;     transform: rotate(3deg); }
-        .p10 { top: 310px;  left: 205px;    transform: rotate(-5deg); }
-        .p11 { top: 325px;  left: 385px;    transform: rotate(4deg); }
-        .p12 { top: 315px;  right: 25px;    transform: rotate(-3deg); }
-        .p13 { top: 470px;  left: 30px;     transform: rotate(5deg); }
-        .p14 { top: 460px;  left: 210px;    transform: rotate(-4deg); }
-        .p15 { top: 475px; left: 390px;    transform: rotate(3deg); }
-        .p16 { top: 465px; right: 30px;    transform: rotate(-6deg); }
-        .p17 { top: 600px; left: 60px;     transform: rotate(4deg); }
-        .p18 { top: 590px; left: 260px;    transform: rotate(-3deg); }
-        .p19 { top: 605px; right: 60px;    transform: rotate(5deg); }
-
-        /* ─── Story Chapters ─── */
-        .chapter {
-            padding: 20px 0;
-            border-bottom: 1px dashed var(--divider);
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            max-width: 700px;
         }
 
-        .chapter:last-child { border-bottom: none; }
+        .hero h1 {
+            font-size: clamp(2.8rem, 12vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 0%, #e0d4f7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroFadeIn 1.2s ease forwards;
+        }
 
-        .chapter h3 {
-            font-size: 1.1rem;
-            margin-bottom: 10px;
+        @keyframes heroFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p.subtitle {
+            font-size: 1rem;
+            color: #d4c5f5;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroFadeIn 1.2s ease 0.3s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: #c4b5fd;
+            font-size: 0.85rem;
+            opacity: 0;
+            animation: heroFadeIn 1.2s ease 0.8s forwards;
+        }
+
+        .scroll-arrow {
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        .section {
+            min-height: 100vh;
             display: flex;
             align-items: center;
-            gap: 8px;
-            color: var(--accent);
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
 
-        .chapter p {
-            color: #5a485c;
-            font-size: 0.98rem;
+        .section-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(26, 15, 46, 0.88) 0%, rgba(45, 27, 78, 0.75) 55%, rgba(45, 27, 78, 0.45) 100%);
+            z-index: 1;
+        }
+
+        .section-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 4rem 3rem;
+            max-width: 650px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #a78bfa;
+            margin-bottom: 0.8rem;
+        }
+
+        .section h2 {
+            font-size: clamp(1.6rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .section p {
+            font-size: 1rem;
+            color: #e9d5ff;
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature-item {
+            padding: 0.5rem 0 0.5rem 1.2rem;
+            border-left: 2px solid #7c3aed;
+            color: #e9d5ff;
+            font-size: 0.95rem;
             line-height: 1.7;
+            transition: transform 0.3s ease, border-left-color 0.3s ease;
         }
 
-        footer {
+        .feature-item:hover {
+            transform: translateX(6px);
+            border-left-color: #a78bfa;
+        }
+
+        .feature-item.soft { border-left-color: #ec4899; }
+        .feature-item.soft:hover { border-left-color: #f9a8d4; }
+
+        .quote {
+            font-size: 1rem;
+            font-style: italic;
+            color: #d4c5f7;
+            padding: 1.5rem 0 1.5rem 1.5rem;
+            border-left: 3px solid #a78bfa;
+            margin: 2rem 0;
+            position: relative;
+            transition: border-left-color 0.3s ease;
+        }
+
+        .quote:hover { border-left-color: #c4b5fd; }
+        .quote::before {
+            content: '"';
+            font-size: 3rem;
+            color: rgba(167, 139, 250, 0.2);
+            position: absolute;
+            top: 0;
+            left: -0.3rem;
+            line-height: 1;
+        }
+
+        .highlight-text {
+            font-size: 0.95rem;
+            color: #c4b5fd;
+            border-left: 2px solid #f0abfc;
+            padding-left: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .closing {
             text-align: center;
-            padding: 40px 20px 60px;
-            color: #9a889c;
-            font-size: 0.85rem;
-            border-top: 1px solid var(--divider);
-            margin-top: 40px;
+            justify-content: center;
         }
 
-        footer p:last-child { margin-top: 6px; font-style: italic; color: #a894aa; }
+        .closing .section-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
 
-        /* ─── Mobile — clean vertical stack ─── */
+        .closing p { font-size: 1rem; }
+
+        .signature {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(167, 139, 250, 0.2);
+            color: #d8b4fe;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .signature strong { color: #fff; }
+
         @media (max-width: 768px) {
-            .gallery-section {
-                min-height: auto;
+            .hero, .section { background-attachment: scroll; }
+            .section-overlay { background: rgba(26, 15, 46, 0.85); }
+            .section-content {
+                padding: 2rem 1.25rem;
+                transform: translateY(20px);
+                transition: all 0.6s ease;
             }
-            .polaroid {
-                position: relative !important;
-                display: block;
-                margin: 20px auto;
-                top: auto !important;
-                left: auto !important;
-                right: auto !important;
-                transform: none !important;
-            }
-            h1 { font-size: 2.2rem; letter-spacing: 0.15em; }
+            .hero-content { padding: 1.5rem; }
+            .scroll-indicator, .side-nav { display: none; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>FLARE</h1>
-            <p class="subtitle">The Wanderer at Heart</p>
-            <p class="tagline">"This is not just a story of places I have been. It is the story of the person I became while walking through them."</p>
-        </header>
 
-        <!-- ─── Character Profile ─── -->
-        <section>
-            <h2 class="section-heading">✨ Character Profile</h2>
-            <div class="card">
-                <p><strong>Name:</strong> FLARE</p>
-                <p><strong>Title:</strong> The Wanderer at Heart</p>
-                <p><strong>Nature:</strong> Curious, thoughtful, growing every day</p>
-                <p><strong>Philosophy:</strong> Every place visited, every person met, every lesson learned — they all shape who I am. The journey is just as important as the destination.</p>
-                <p><strong>Values:</strong> Family, friendship, honesty, kindness, and always staying true to myself</p>
-                <p><strong>Dreams:</strong> To see more of the world, to make a difference, to keep learning, and to tell a story worth telling</p>
-                <p><strong>Motto:</strong> Keep wandering. Keep growing. The story continues...</p>
-            </div>
-        </section>
+    <div class="progress-bar" id="progressBar"></div>
 
-        <!-- ─── Incredible Me ─── -->
-        <section>
-            <h2 class="section-heading">✨ Incredible Me</h2>
-            <div class="card">
-                <p>I am more than what meets the eye. I am a collection of every smile, every challenge overcome, and every dream I hold close. My strength isn't loud — it shows in how I keep going, even when things are hard. My worth isn't measured by anyone else's standards but my own.</p>
-                <p>I am incredible not because I am perfect, but because I am real. I learn. I grow. I feel deeply and care truly. I am building a life that matters, one step at a time. And that — is enough. That is everything.</p>
-            </div>
-        </section>
+    <nav class="side-nav" id="sideNav">
+        <div class="dot active" data-section="hero"></div>
+        <div class="dot" data-section="about"></div>
+        <div class="dot" data-section="strengths"></div>
+        <div class="dot" data-section="growth"></div>
+        <div class="dot" data-section="philosophy"></div>
+        <div class="dot" data-section="closing"></div>
+    </nav>
 
-        <!-- ─── Lovely Capybara ─── -->
-        <section>
-            <h2 class="section-heading">🦫 Lovely Capybara</h2>
-            <div class="card">
-                <p><strong>About the Capybara</strong><br>
-                The capybara is the world's largest rodent — gentle, calm, and deeply social. They live in groups near rivers and lakes, always at home in the water. They remind us that there is great strength in being gentle, and that peace is a beautiful way to move through the world.</p>
-                <p><strong>Why I admire them:</strong> Capybaras are kind to one another. They don't need to be loud to be seen, and they carry themselves with a quiet confidence. They show that you can be big and strong — yet still be gentle at heart.</p>
-                <p style="font-style: italic; margin-top: 12px; color: var(--accent);">"Be like the capybara — calm in spirit, strong in heart, and kind to all around you."</p>
-            </div>
-        </section>
+    <section class="hero" id="hero" style="background-image: url('photo1.jpg');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Flare</h1>
+            <p class="subtitle">Part-Time Mechanic • Jack of All Trades</p>
+        </div>
+        <div class="scroll-indicator">
+            Scroll to explore
+            <span class="scroll-arrow">↓</span>
+        </div>
+    </section>
 
-        <!-- ─── Memories in Motion — SCATTERED, NO CAROUSEL ─── -->
-        <section class="gallery-section">
-            <h2 class="gallery-title">📷 Memories in Motion</h2>
+    <section class="section" id="about" style="background-image: url('photo2.jpg');">
+        <div class="section-overlay"></div>
+        <div class="section-content">
+            <div class="section-label">About Me</div>
+            <h2>Who I Am</h2>
+            <p>I'm Flare — eighteen years old, curious about everything, and always learning. I don't claim to be an expert at anything yet — but I'm passionate about becoming someone who matters.</p>
+            <p>I see potential everywhere. In machines, in ideas, and in people. Every day is just another chance to learn something new.</p>
+        </div>
+    </section>
 
-            <div class="polaroid p1">
-                <img src="photo1.jpg" alt="">
-                <div class="caption">Makueni Boys — admission day ✅</div>
+    <section class="section" id="strengths" style="background-image: url('photo3.jpg');">
+        <div class="section-overlay"></div>
+        <div class="section-content">
+            <div class="section-label">Strengths</div>
+            <h2>What Comes Naturally</h2>
+            <p>I've always been someone who picks things up fast — whether it's fixing an engine or understanding how something works. I bring energy wherever I go.</p>
+            <div class="feature-list">
+                <div class="feature-item">Quick learner — I adapt to new skills and situations fast</div>
+                <div class="feature-item">Observant — I notice what others overlook</div>
+                <div class="feature-item">Approachable — I fit in wherever I am</div>
+                <div class="feature-item">Genuine — I stay humble while I keep growing</div>
             </div>
-            <div class="polaroid p2">
-                <img src="photo2.jpg" alt="">
-                <div class="caption">Where the walking began</div>
-            </div>
-            <div class="polaroid p3">
-                <img src="photo3.jpg" alt="">
-                <div class="caption">Lost & found in the city ✨</div>
-            </div>
-            <div class="polaroid p4">
-                <img src="photo4.jpg" alt="">
-                <div class="caption">Above the city 🏙️</div>
-            </div>
-            <div class="polaroid p5">
-                <img src="photo5.jpg" alt="">
-                <div class="caption">Step by step</div>
-            </div>
-            <div class="polaroid p6">
-                <img src="photo6.jpg" alt="">
-                <div class="caption">Family behind me 💜</div>
-            </div>
-            <div class="polaroid p7">
-                <img src="photo7.jpg" alt="">
-                <div class="caption">Making memories</div>
-            </div>
-            <div class="polaroid p8">
-                <img src="photo8.jpg" alt="">
-                <div class="caption">Always supported</div>
-            </div>
-            <div class="polaroid p9">
-                <img src="photo9.jpg" alt="">
-                <div class="caption">Celebration day</div>
-            </div>
-            <div class="polaroid p10">
-                <img src="photo10.jpg" alt="">
-                <div class="caption">Friends along the way</div>
-            </div>
-            <div class="polaroid p11">
-                <img src="photo11.jpg" alt="">
-                <div class="caption">Sisters & love 💛</div>
-            </div>
-            <div class="polaroid p12">
-                <img src="photo12.jpg" alt="">
-                <div class="caption">Good days 🐾</div>
-            </div>
-            <div class="polaroid p13">
-                <img src="photo13.jpg" alt="">
-                <div class="caption">Life moments</div>
-            </div>
-            <div class="polaroid p14">
-                <img src="photo14.jpg" alt="">
-                <div class="caption">Everyday joy</div>
-            </div>
-            <div class="polaroid p15">
-                <img src="photo15.jpg" alt="">
-                <div class="caption">Stepping forward</div>
-            </div>
-            <div class="polaroid p16">
-                <img src="photo16.jpg" alt="">
-                <div class="caption">Grateful heart ✨</div>
-            </div>
-            <div class="polaroid p17">
-                <img src="photo17.jpg" alt="">
-                <div class="caption">Just wandering forward</div>
-            </div>
-            <div class="polaroid p18">
-                <img src="photo18.jpg" alt="">
-                <div class="caption">Another day, another step</div>
-            </div>
-            <div class="polaroid p19">
-                <img src="photo19.jpg" alt="">
-                <div class="caption">Laughter along the way 💜</div>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ─── My Story ─── -->
-        <section>
-            <h2 class="section-heading">📖 My Story</h2>
-
-            <div class="chapter">
-                <h3>🌱 Where It Started</h3>
-                <p>Makueni Boys' — that first step. Early confidence, big dreams, and a family behind me that believed in me. Everything that followed began right there — at the starting line, ready to run.</p>
+    <section class="section" id="growth" style="background-image: url('photo4.jpg');">
+        <div class="section-overlay"></div>
+        <div class="section-content">
+            <div class="section-label">Growth</div>
+            <h2>Where I'm Growing</h2>
+            <p>I'm a work in progress — and I think that's a good thing. Perfection isn't the goal; progress is.</p>
+            <div class="feature-list">
+                <div class="feature-item soft">Learning patience — good things take time to build</div>
+                <div class="feature-item soft">Learning to ask — it's okay to need help sometimes</div>
+                <div class="feature-item soft">Stepping out — getting more comfortable meeting new people</div>
+                <div class="feature-item soft">Finishing what I start — one step at a time</div>
             </div>
+            <p class="highlight-text">Being unfinished doesn't mean I'm failing — it means I'm still discovering what I love most.</p>
+        </div>
+    </section>
 
-            <div class="chapter">
-                <h3>💛 Family & Loved Ones</h3>
-                <p>The people who are always my home. My sisters, my friends, and every face that makes me feel I belong. They don't just walk beside me — they make the journey worth taking.</p>
+    <section class="section" id="philosophy" style="background-image: url('photo5.jpg');">
+        <div class="section-overlay"></div>
+        <div class="section-content">
+            <div class="section-label">My Philosophy</div>
+            <h2>What Drives Me</h2>
+            <div class="quote">
+                I might not be the best at any one thing yet — but I know a little bit about a lot of things, and I'm always ready to learn more. I get excited about everything… and sometimes I don't stick around to the end. But when I care about something — or someone — I show up.
             </div>
+            <p>A spark doesn't have to be a bonfire to be real. My curiosity isn't a flaw — it's how I'll find what matters most.</p>
+        </div>
+    </section>
 
-            <div class="chapter">
-                <h3>🐾 Paws That Walked With Me</h3>
-                <p>Tuffy and Rooney — my loyal companions who turned ordinary days into little adventures. They may not be beside me now, but their love left prints on my heart that will never fade.</p>
+    <section class="section closing" id="closing" style="background-image: url('photo1.jpg');">
+        <div class="section-overlay"></div>
+        <div class="section-content">
+            <div class="section-label">Thank You</div>
+            <h2>Still Becoming</h2>
+            <p>Curious, warm, and always reaching for the next thing to learn or fix. I'm not perfect — but I'm always showing up.</p>
+            <p style="margin-top: 2rem; font-weight: 500; color: #c4b5fd;">Keep learning. Keep growing. Keep going.</p>
+            <div class="signature">
+                ✨ Lovely Capybara<br>
+                <strong>Incredible Me</strong> — still becoming, still moving forward.
             </div>
+        </div>
+    </section>
 
-            <div class="chapter">
-                <h3>🔧 Garage Life — The Unscripted Chapters</h3>
-                <p>Not every moment is a big milestone. Some are just casual, honest days — hanging out, being myself, no cameras, no expectations. Just life happening, and me living it.</p>
-            </div>
+<script>
+const sections = document.querySelectorAll('.section-content');
+const dots = document.querySelectorAll('.dot');
+const progressBar = document.getElementById('progressBar');
+const sectionElements = document.querySelectorAll('section');
 
-            <div class="chapter">
-                <h3>🌆 Lost & Found in the City</h3>
-                <p>That day in the city — wandering through the CBD, getting turned around, not knowing exactly where I was. But I kept walking, kept looking up, kept moving forward. And eventually, I found my way. It reminded me that getting lost is just another way of finding something new — including parts of myself I wouldn't have discovered if I'd always stayed on the path I thought I should take. Sometimes the detour *is* the destination.</p>
-            </div>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.15 });
 
-            <div class="chapter">
-                <h3>📚 Learning Beyond the Classroom
-</h3>
-                <p>Criminology & Criminal Justice Conference at USIU — stepping into the wider world of my field. Nairobi Memorial Home — honouring the past, valuing every life, carrying the memory forward. Knowledge that walked out of books and shaped the way I see the world. Education didn't just happen in lecture halls. It happened in conversations, in listening to stories, in standing where history was made and understanding that I too have a part to play in how the story continues.</p>
-            </div>
+sections.forEach(section => observer.observe(section));
 
-            <div class="chapter">
-                <h3>🌍 The Road Ahead</h3>
-                <p>This isn't the end — it's just the beginning of the next chapter. There will be more cities to wander, more lessons to learn, more people to meet, and more versions of myself to discover. I don't have every answer, and I don't know exactly where the road leads. But I know who I am, I know what matters, and I know I'm not walking alone. That's enough. That's always been enough.</p>
-            </div>
+window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    progressBar.style.width = scrollPercent + '%';
 
-            <div class="chapter">
-                <h3>✨ In the End</h3>
-                <p>My story is still being written. And I am the one holding the pen.</p>
-            </div>
-        </section>
+    let currentIndex = 0;
+    sectionElements.forEach((section, index) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+            currentIndex = index;
+        }
+    });
 
-        <footer>
-            <p>© 2026 FLARE — The Wanderer at Heart</p>
-            <p>"Not all those who wander are lost — some are just finding their way home."</p>
-        </footer>
-    </div>
+    dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentIndex);
+    });
+});
 
-    <script>
-        // Gentle floating — soft drift, NO carousel, just subtle movement
-        document.addEventListener('DOMContentLoaded', function () {
-            const photos = document.querySelectorAll('.polaroid');
-            
-            photos.forEach((photo, i) => {
-                const baseTransform = photo.style.transform || '';
-                const floatX = (Math.random() * 5 - 2.5);
-                const floatY = (Math.random() * 5 - 2.5);
-                const duration = 5 + Math.random() * 4;
-                const delay = Math.random() * -duration;
-                
-                const keyframes = `
-                    @keyframes drift${i} {
-                        0%   { transform: ${baseTransform} translate3d(0, 0, 0); }
-                        50%  { transform: ${baseTransform} translate3d(${floatX}px, ${floatY}px, 0); }
-                        100% { transform: ${baseTransform} translate3d(0, 0, 0); }
-                    }
-                `;
-                const style = document.createElement('style');
-                style.innerHTML = keyframes;
-                document.head.appendChild(style);
-                
-                photo.style.animation = `drift${i} ${duration}s ease-in-out ${delay}s infinite alternate`;
-            });
-        });
-    </script>
+dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+        const targetId = dot.getAttribute('data-section');
+        document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+
 </body>
 </html>
