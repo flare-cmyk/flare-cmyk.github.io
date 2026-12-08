@@ -12,6 +12,7 @@
             background-color: #f8f4eb;
             color: #333;
             line-height: 1.7;
+            perspective: 1500px;
         }
 
         .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
@@ -32,6 +33,13 @@
             font-style: italic;
             color: #666;
             margin-top: 8px;
+        }
+
+        .tagline {
+            max-width: 600px;
+            margin: 20px auto;
+            font-style: italic;
+            color: #666;
         }
 
         nav {
@@ -86,7 +94,11 @@
             box-shadow: 0 3px 12px rgba(0,0,0,0.06);
         }
 
-        .gallery-section { position: relative; min-height: 1000px; }
+        .gallery-section {
+            position: relative;
+            min-height: 1050px;
+            transform-style: preserve-3d;
+        }
 
         .gallery-title {
             text-align: center;
@@ -97,7 +109,8 @@
 
         .gallery-container {
             position: relative;
-            min-height: 900px;
+            min-height: 950px;
+            transform-style: preserve-3d;
         }
 
         .floating-photo {
@@ -106,18 +119,20 @@
             background-color: #fff;
             padding: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease;
+            cursor: pointer;
+            transform-style: preserve-3d;
         }
 
         .floating-photo img {
             width: 100%;
             height: 210px;
             object-fit: cover;
+            display: block;
         }
 
         .floating-photo:hover {
-            transform: scale(1.05) translateY(-5px);
-            z-index: 10;
+            z-index: 30;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
         }
 
         .photo-caption {
@@ -128,26 +143,27 @@
             font-style: italic;
         }
 
-        .p1 { top: 0; left: 50%; transform: translateX(-50%) rotate(0deg); width: 240px; }
+        /* Base Positions */
+        .p1 { top: 0; left: 50%; transform: translateX(-50%); width: 240px; }
         .p1 img { height: 300px; }
-        .p2 { top: 70px; left: 2%; transform: rotate(-4deg); }
-        .p3 { top: 50px; right: 3%; transform: rotate(3deg); }
-        .p4 { top: 250px; left: 8%; transform: rotate(-3deg); }
-        .p5 { top: 270px; left: 28%; transform: rotate(4deg); }
-        .p6 { top: 240px; right: 28%; transform: rotate(-5deg); }
-        .p7 { top: 260px; right: 3%; transform: rotate(2deg); }
-        .p8 { top: 460px; left: 3%; transform: rotate(3deg); }
-        .p9 { top: 480px; left: 20%; transform: rotate(-3deg); }
-        .p10 { top: 440px; left: 40%; transform: rotate(1deg); }
-        .p11 { top: 470px; right: 18%; transform: rotate(-4deg); }
-        .p12 { top: 450px; right: 3%; transform: rotate(5deg); }
-        .p13 { top: 680px; left: 5%; transform: rotate(-1deg); }
-        .p14 { top: 700px; left: 28%; transform: rotate(3deg); }
-        .p15 { top: 670px; right: 30%; transform: rotate(-3deg); }
-        .p16 { top: 690px; right: 5%; transform: rotate(2deg); }
-        .p17 { top: 880px; left: 12%; transform: rotate(-2deg); }
-        .p18 { top: 860px; left: 38%; transform: rotate(2deg); }
-        .p19 { top: 890px; right: 12%; transform: rotate(-3deg); }
+        .p2 { top: 80px; left: 3%; }
+        .p3 { top: 60px; right: 5%; }
+        .p4 { top: 260px; left: 10%; }
+        .p5 { top: 280px; left: 30%; }
+        .p6 { top: 250px; right: 30%; }
+        .p7 { top: 270px; right: 5%; }
+        .p8 { top: 480px; left: 5%; }
+        .p9 { top: 500px; left: 22%; }
+        .p10 { top: 460px; left: 42%; }
+        .p11 { top: 490px; right: 20%; }
+        .p12 { top: 470px; right: 5%; }
+        .p13 { top: 700px; left: 8%; }
+        .p14 { top: 720px; left: 30%; }
+        .p15 { top: 690px; right: 32%; }
+        .p16 { top: 710px; right: 10%; }
+        .p17 { top: 900px; left: 15%; }
+        .p18 { top: 880px; left: 40%; }
+        .p19 { top: 910px; right: 15%; }
 
         .chapter {
             margin-bottom: 40px;
@@ -181,7 +197,7 @@
                 position: static;
                 width: 75% !important;
                 margin: 15px auto;
-                transform: none !important;
+                animation: none !important;
             }
         }
     </style>
@@ -191,9 +207,7 @@
         <header>
             <h1>FLARE</h1>
             <p class="subtitle">The Wanderer at Heart</p>
-            <p style="max-width: 600px; margin: 20px auto; font-style: italic; color: #666;">
-                "This is not just a story of places I have been. It is the story of the person I became while walking through them."
-            </p>
+            <p class="tagline">"This is not just a story of places I have been. It is the story of the person I became while walking through them."</p>
         </header>
 
         <nav>
@@ -242,7 +256,7 @@
 
         <section id="memories" class="gallery-section">
             <h2 class="gallery-title">📸 Memories in Motion</h2>
-            <div class="gallery-container">
+            <div class="gallery-container" id="photo-gallery">
                 <div class="floating-photo p1">
                     <img src="hero.jpg" alt="FLARE — The Wanderer at Heart">
                     <div class="photo-caption">FLARE — The Wanderer at Heart</div>
@@ -347,8 +361,8 @@
 
             <div class="chapter">
                 <h3>🌆 Lost & Found in the City</h3>
-                <p>That day in the city — wandering through the CBD, getting turned around, not knowing exactly
-where I was. But I kept walking, kept looking up, kept moving forward. And eventually, I found my way. It reminded me that getting lost is just another way of finding something new — including parts of myself I wouldn't have discovered if I'd always stayed on the path I thought I should take. Sometimes the detour *is* the destination.
+                <p>That day in the city — wandering through the CBD, getting turned around, not knowing exactly where I was. But I kept walking, kept looking up, kept moving forward. And eventually, I found my way.
+It reminded me that getting lost is just another way of finding something new — including parts of myself I wouldn't have discovered if I'd always stayed on the path I thought I should take. Sometimes the detour *is* the destination.
             </div>
 
             <div class="chapter">
@@ -372,5 +386,38 @@ where I was. But I kept walking, kept looking up, kept moving forward. And event
             <p style="margin-top: 8px; font-size: 0.8rem;">"Not all those who wander are lost — some are just finding their way home."</p>
         </footer>
     </div>
+
+    <script>
+        // Gentle 3D random floating animation — soft, organic, unpredictable drift
+        document.addEventListener('DOMContentLoaded', function () {
+            const photos = document.querySelectorAll('.floating-photo');
+            
+            photos.forEach((photo, index) => {
+                // Assign unique drift range and speed per photo for natural motion
+                const driftX = 3 + Math.random() * 6;
+                const driftY = 3 + Math.random() * 6;
+                const driftZ = 2 + Math.random() * 5;
+                const rotateX = 2 + Math.random() * 4;
+                const rotateY = 2 + Math.random() * 4;
+                const duration = 4 + Math.random() * 6;
+                const delay = Math.random() * -duration;
+
+                photo.style.animation = `float${index} ${duration}s ease-in-out ${delay}s infinite alternate`;
+
+                const keyframes = `
+                    @keyframes float${index} {
+                        0%   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+                        25%  { transform: translate3d(${driftX}px, ${-driftY}px, ${driftZ}px) rotateX(${rotateX}deg) rotateY(${-rotateY}deg); }
+                        50%  { transform: translate3d(${-driftX * 0.7}px, ${driftY * 0.6}px, ${-driftZ}px) rotateX(${-rotateX * 0.6}deg) rotateY(${rotateY * 0.8}deg); }
+                        75%  { transform: translate3d(${-driftX}px, ${-driftY * 0.5}px, ${driftZ * 0.5}px) rotateX(${rotateX * 0.5}deg) rotateY(${-rotateY * 0.6}deg); }
+                        100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+                    }
+                `;
+                const style = document.createElement('style');
+                style.innerHTML = keyframes;
+                document.head.appendChild(style);
+            });
+        });
+    </script>
 </body>
 </html>
