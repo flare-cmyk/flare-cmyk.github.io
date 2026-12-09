@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flare</title>
+    <title>Flare — Part-Time Mechanic & Learner</title>
     <style>
         * {
             margin: 0;
@@ -115,6 +115,15 @@
             opacity: 0;
             transform: translateY(20px);
             animation: heroFadeIn 1.2s ease 0.3s forwards;
+        }
+
+        .hero p.tagline {
+            margin-top: 1.2rem;
+            font-size: 0.95rem;
+            color: #c4b5fd;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: heroFadeIn 1.2s ease 0.5s forwards;
         }
 
         .scroll-indicator {
@@ -253,6 +262,60 @@
             margin-top: 1.5rem;
         }
 
+        /* Projects Section */
+        .project-card {
+            background: rgba(139, 92, 246, 0.08);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 10px;
+            padding: 1.3rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: rgba(167, 139, 250, 0.4);
+            transform: translateY(-3px);
+            background: rgba(139, 92, 246, 0.12);
+        }
+
+        .project-card h3 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card p {
+            font-size: 0.9rem;
+            color: #d4c5f7;
+            margin-bottom: 0;
+        }
+
+        /* Contact Section */
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: #c4b5fd;
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.15);
+            color: #fff;
+        }
+
         .closing {
             text-align: center;
             justify-content: center;
@@ -277,6 +340,12 @@
 
         .signature strong { color: #fff; }
 
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #8678a0;
+        }
+
         @media (max-width: 768px) {
             .hero, .section { background-attachment: scroll; }
             .section-overlay { background: rgba(26, 15, 46, 0.85); }
@@ -298,16 +367,19 @@
         <div class="dot active" data-section="hero"></div>
         <div class="dot" data-section="about"></div>
         <div class="dot" data-section="strengths"></div>
+        <div class="dot" data-section="projects"></div>
         <div class="dot" data-section="growth"></div>
         <div class="dot" data-section="philosophy"></div>
+        <div class="dot" data-section="contact"></div>
         <div class="dot" data-section="closing"></div>
     </nav>
 
     <section class="hero" id="hero" style="background-image: url('photo1.jpg');">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1>Flare</h1>
+            <h1>Fredrick "Flare" Muli</h1>
             <p class="subtitle">Part-Time Mechanic • Jack of All Trades</p>
+            <p class="tagline">Aspiring mechanic & lifelong learner based in Nairobi — open to apprenticeships and new opportunities</p>
         </div>
         <div class="scroll-indicator">
             Scroll to explore
@@ -320,7 +392,7 @@
         <div class="section-content">
             <div class="section-label">About Me</div>
             <h2>Who I Am</h2>
-            <p>I'm Flare — eighteen years old, curious about everything, and always learning. I don't claim to be an expert at anything yet — but I'm passionate about becoming someone who matters.</p>
+            <p>I'm Fredrick — friends call me Flare. Eighteen years old, curious about everything, and always learning. I don't claim to be an expert at anything yet — but I'm passionate about becoming someone who matters.</p>
             <p>I see potential everywhere. In machines, in ideas, and in people. Every day is just another chance to learn something new.</p>
         </div>
     </section>
@@ -340,7 +412,32 @@
         </div>
     </section>
 
-    <section class="section" id="growth" style="background-image: url('photo4.jpg');">
+    <!-- NEW: My Work / Projects Section -->
+    <section class="section" id="projects" style="background-image: url('photo4.jpg');">
+        <div class="section-overlay"></div>
+        <div class="section-content">
+            <div class="section-label">My Work</div>
+            <h2>What I've Been Building</h2>
+            <p>Things I've fixed, learned, and created along the way — one project at a time.</p>
+
+            <div class="project-card">
+                <h3>🔧 Motorcycle Engine Tune-Up • Ongoing</h3>
+                <p>Diagnosed and fixed a rough idle issue on a 150cc motorcycle; cleaned carburetor, adjusted valve timing, and replaced worn spark plugs. Running smoothly again.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>💻 This Website • December 2026</h3>
+                <p>Built this personal page from scratch using HTML and CSS. Designed to tell my story and share my journey — still refining as I learn more.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>🛠 General Maintenance & Repairs</h3>
+                <p>Assisted with vehicle oil changes, brake checks, tire replacements, and basic troubleshooting. Learning by doing — every job teaches something new.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="growth" style="background-image: url('photo5.jpg');">
         <div class="section-overlay"></div>
         <div class="section-content">
             <div class="section-label">Growth</div>
@@ -352,11 +449,12 @@
                 <div class="feature-item soft">Stepping out — getting more comfortable meeting new people</div>
                 <div class="feature-item soft">Finishing what I start — one step at a time</div>
             </div>
+            <p class="highlight-text
             <p class="highlight-text">Being unfinished doesn't mean I'm failing — it means I'm still discovering what I love most.</p>
         </div>
     </section>
 
-    <section class="section" id="philosophy" style="background-image: url('photo5.jpg');">
+    <section class="section" id="philosophy" style="background-image: url('photo6.jpg');">
         <div class="section-overlay"></div>
         <div class="section-content">
             <div class="section-label">My Philosophy</div>
@@ -368,6 +466,25 @@
         </div>
     </section>
 
+    <!-- NEW: Contact Section -->
+    <section class="section" id="contact" style="background-image: url('photo2.jpg');">
+        <div class="section-overlay"></div>
+        <div class="section-content">
+            <div class="section-label">Get In Touch</div>
+            <h2>Let's Connect</h2>
+            <p>Have a project, an apprenticeship opportunity, or just want to say hi? I'd love to hear from you.</p>
+            
+            <div class="contact-links">
+                <a href="mailto:hello@flaremuli.dev" class="contact-link">
+                    ✉️ hello@flaremuli.dev
+                </a>
+                <a href="https://github.com/flare-cmyk" target="_blank" class="contact-link">
+                    🐙 GitHub — flare-cmyk
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section class="section closing" id="closing" style="background-image: url('photo1.jpg');">
         <div class="section-overlay"></div>
         <div class="section-content">
@@ -376,9 +493,10 @@
             <p>Curious, warm, and always reaching for the next thing to learn or fix. I'm not perfect — but I'm always showing up.</p>
             <p style="margin-top: 2rem; font-weight: 500; color: #c4b5fd;">Keep learning. Keep growing. Keep going.</p>
             <div class="signature">
-                ✨ Lovely Capybara<br>
-                <strong>Incredible Me</strong> — still becoming, still moving forward.
+                ✨ Fredrick "Flare" Muli<br>
+                <strong>Still becoming, still moving forward.</strong>
             </div>
+            <p class="footer-note">© 2026 Fredrick Muli. All rights reserved.</p>
         </div>
     </section>
 
